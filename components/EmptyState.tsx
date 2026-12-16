@@ -1,14 +1,13 @@
 "use client";
 
-import { CalendarPlus, Database, Plus } from "lucide-react";
+import { CalendarPlus, Plus } from "lucide-react";
 import { motion } from "motion/react";
 
 interface EmptyStateProps {
   onAddClick: () => void;
-  onLoadSampleData: () => void;
 }
 
-export function EmptyState({ onAddClick, onLoadSampleData }: EmptyStateProps) {
+export function EmptyState({ onAddClick }: EmptyStateProps) {
   return (
     <motion.section
       initial={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -25,8 +24,8 @@ export function EmptyState({ onAddClick, onLoadSampleData }: EmptyStateProps) {
           No hackathons tracked yet
         </h2>
         <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Add a hackathon link to track registration cutoffs, prize pools, team
-          formation deadlines, and schedule clashes.
+          Add a hackathon link to track registration cutoffs, prize pools, idea
+          submission deadlines, and schedule clashes.
         </p>
       </div>
 
@@ -38,15 +37,6 @@ export function EmptyState({ onAddClick, onLoadSampleData }: EmptyStateProps) {
         >
           <Plus className="w-[18px] h-[18px]" aria-hidden="true" />
           <span className="font-label text-label-lg">Add Hackathon</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onLoadSampleData}
-          className="pressable inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
-        >
-          <Database className="w-4 h-4" aria-hidden="true" />
-          <span className="font-label text-label-lg">Load sample data</span>
         </button>
       </div>
     </motion.section>

@@ -28,7 +28,7 @@ const splineSansMono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   title: "Hackathon Tracker",
   description:
-    "Track hackathon deadlines, registration status, team formation, and schedule clashes.",
+    "Track hackathon deadlines, registration status, idea submissions, and schedule clashes.",
 };
 
 const THEME_INIT_SCRIPT = `

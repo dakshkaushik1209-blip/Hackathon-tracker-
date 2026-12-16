@@ -148,7 +148,7 @@ export function getSmartWarnings(
         text:
           teamDays >= 0
             ? `Need ${needed} more ${memberNoun} before ${dateText}`
-            : `Need ${needed} more ${memberNoun} (team deadline ${dateText} passed)`,
+            : `Need ${needed} more ${memberNoun} (idea deadline ${dateText} passed)`,
         severity: teamDays <= 3 ? "critical" : "soon",
       });
     }
@@ -164,12 +164,6 @@ export function getSmartWarnings(
   }
 
   return warnings;
-}
-
-function isTeamComplete(hackathon: Hackathon): boolean {
-  if (hackathon.category === "solo") return true;
-  if (hackathon.teamSizeLimit === null) return false;
-  return hackathon.members.length >= hackathon.teamSizeLimit;
 }
 
 export function getUrgentItems(
@@ -195,7 +189,7 @@ export function getUrgentItems(
       }
     }
 
-    if (!isTeamComplete(h) && h.teamDeadline) {
+    if (h.teamDeadline) {
       const d = daysLeft(h.teamDeadline, referenceDate);
       if (d !== null && d >= 0) {
         items.push({
@@ -203,8 +197,8 @@ export function getUrgentItems(
           hackathonId: h.id,
           hackathonName: h.name,
           kind: "team",
-          label: "Form team by",
-          bannerVerb: "team formation closes",
+          label: "Submit idea by",
+          bannerVerb: "idea submission closes",
           date: h.teamDeadline,
           days: d,
         });
@@ -249,7 +243,7 @@ export function getNearestDeadlineDays(
     const d = daysLeft(hackathon.registrationDeadline, referenceDate);
     if (d !== null && d >= 0) candidates.push(d);
   }
-  if (!isTeamComplete(hackathon) && hackathon.teamDeadline) {
+  if (hackathon.teamDeadline) {
     const d = daysLeft(hackathon.teamDeadline, referenceDate);
     if (d !== null && d >= 0) candidates.push(d);
   }

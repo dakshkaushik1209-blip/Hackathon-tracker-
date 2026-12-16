@@ -7,10 +7,10 @@ import {
   CheckCircle2,
   Circle,
   ExternalLink,
+  Lightbulb,
   Pencil,
   Trash2,
   Trophy,
-  Users,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -210,12 +210,12 @@ export function HackathonCard({
 
           <div className="flex items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm min-w-0">
-              <Users
+              <Lightbulb
                 className="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant"
                 aria-hidden="true"
               />
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Team by:
+                Idea by:
               </span>
               <span className="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">
                 {formatShortDate(hackathon.teamDeadline)}

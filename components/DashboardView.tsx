@@ -16,8 +16,7 @@ import {
   getUrgentItems,
   parseDateOnly,
 } from "@/lib/deadlines";
-import { buildSampleHackathons } from "@/lib/sampleData";
-import { add, createId, getAll, remove, replaceAll, update } from "@/lib/storage";
+import { add, createId, getAll, remove, update } from "@/lib/storage";
 import type {
   FilterCategory,
   Hackathon,
@@ -149,12 +148,6 @@ export function DashboardView() {
     await remove(id);
   }, []);
 
-  const handleLoadSampleData = useCallback(async () => {
-    const samples = buildSampleHackathons();
-    await replaceAll(samples);
-    setHackathons(samples);
-  }, []);
-
   const bannerText = useMemo(
     () => getNextDeadlineBannerText(hackathons),
     [hackathons]
@@ -250,10 +243,7 @@ export function DashboardView() {
             ))}
           </div>
         ) : hackathons.length === 0 ? (
-          <EmptyState
-            onAddClick={() => openAddModal("team")}
-            onLoadSampleData={handleLoadSampleData}
-          />
+          <EmptyState onAddClick={() => openAddModal("team")} />
         ) : (
           <div className="flex flex-col gap-section">
             {visibleCategories.map((cat) => (

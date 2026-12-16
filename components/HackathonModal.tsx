@@ -387,7 +387,7 @@ function HackathonModalDialog({
             />
 
             <DateInput
-              label="6. Team formation deadline"
+              label="6. Idea submission deadline"
               value={teamDeadline}
               onChange={setTeamDeadline}
               popoverDirection="down"
