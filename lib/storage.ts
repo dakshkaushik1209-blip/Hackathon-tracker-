@@ -10,12 +10,15 @@ export function createId(): string {
 }
 
 function normalizeHackathon(raw: Partial<Hackathon>): Hackathon {
+  const rawCategory = raw.category as string | undefined;
+  const category = rawCategory === "thinking" ? "thinking" : "team";
+
   return {
     id: typeof raw.id === "string" ? raw.id : createId(),
     name: typeof raw.name === "string" ? raw.name : "Untitled Hackathon",
     url: typeof raw.url === "string" ? raw.url : "",
     prizePool: typeof raw.prizePool === "string" ? raw.prizePool : "",
-    category: raw.category ?? "thinking",
+    category,
     registered: Boolean(raw.registered),
     registrationDeadline: raw.registrationDeadline ?? null,
     teamDeadline: raw.teamDeadline ?? null,

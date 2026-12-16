@@ -14,9 +14,7 @@ export function StatsRow({ hackathons }: StatsRowProps) {
   const needToRegister = total - registered;
   const needTeammates = hackathons.filter(
     (h) =>
-      h.category !== "solo" &&
-      h.teamSizeLimit !== null &&
-      h.members.length < h.teamSizeLimit
+      h.teamSizeLimit !== null && h.members.length < h.teamSizeLimit
   ).length;
 
   const stats = [

@@ -25,8 +25,6 @@ interface HackathonModalProps {
 
 const DEFAULT_TEAM_LIMIT: Record<HackathonCategory, string> = {
   team: "4",
-  duo: "2",
-  solo: "1",
   thinking: "",
 };
 
@@ -330,7 +328,7 @@ function HackathonModalDialog({
             <legend className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs">
               3. My status
             </legend>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div className="grid grid-cols-2 gap-gutter-sm">
               {CATEGORIES.map((cat) => (
                 <label key={cat.key} className="cursor-pointer">
                   <input
@@ -362,7 +360,7 @@ function HackathonModalDialog({
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 {isCommittedCategory(category)
-                  ? "Auto-enabled for Full team, Duo & Solo"
+                  ? "Auto-enabled for Full team"
                   : "Marks the registration deadline as done"}
               </span>
             </div>

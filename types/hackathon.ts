@@ -1,4 +1,4 @@
-export type HackathonCategory = "team" | "duo" | "solo" | "thinking";
+export type HackathonCategory = "team" | "thinking";
 
 export type FilterCategory = "all" | HackathonCategory;
 

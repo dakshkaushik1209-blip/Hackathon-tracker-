@@ -133,7 +133,6 @@ export function getSmartWarnings(
   }
 
   if (
-    hackathon.category !== "solo" &&
     hackathon.teamSizeLimit !== null &&
     hackathon.members.length < hackathon.teamSizeLimit &&
     hackathon.teamDeadline

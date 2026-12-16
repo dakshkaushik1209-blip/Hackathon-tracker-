@@ -267,7 +267,7 @@ export function HackathonCard({
             </span>
           </div>
 
-          {progressRatio !== null && hackathon.category !== "solo" && (
+          {progressRatio !== null && (
             <div className="h-1.5 w-full rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
               <div
                 className={`h-full rounded-full transition-[width,background-color] duration-300 ease-out ${

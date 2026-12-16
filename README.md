@@ -12,8 +12,8 @@ A clean, responsive Next.js dashboard for tracking hackathons, registration cuto
 ## Highlights
 
 - **Summary Stats & Urgent Deadlines** — Live stat cards (**Total**, **Registered**, **Need to register**, **Need teammates**), a top next-deadline banner, and an **Urgent** strip showing up to 4 nearest upcoming deadlines while skipping completed registrations.
-- **Smart Warnings & Clash Detection** — Surfaces warnings when an unregistered hackathon closes within 7 days, when a non-solo team still needs members before its idea submission deadline, or when two hackathons have overlapping event dates (`Clashes with <name>`).
-- **Auto-Registration by Category** — Groups hackathons into **Full team**, **Duo**, **Solo**, and **Thinking**. Choosing **Full team**, **Duo**, or **Solo** automatically marks the hackathon as **Registered** (`Thinking` defaults to **Not registered**, with manual toggle override).
+- **Smart Warnings & Clash Detection** — Surfaces warnings when an unregistered hackathon closes within 7 days, when a team still needs members before its idea submission deadline, or when two hackathons have overlapping event dates (`Clashes with <name>`).
+- **Auto-Registration by Category** — Groups hackathons into **Full team** and **Thinking**. Choosing **Full team** automatically marks the hackathon as **Registered** (`Thinking` defaults to **Not registered**, with manual toggle override).
 - **Prize Pool & Team Progress** — Dedicated **Prize pool** field and badge alongside a member progress bar (`X of Y members`), initials pills, and inline `+ Add member` input.
 - **`dd/MM/yyyy` Dates & URL Auto-Fill** — Add/Edit modal auto-fills the hackathon name from the URL hostname when empty, and uses custom `dd/MM/yyyy` inputs (supporting direct keyboard typing like `20122026` -> `20/12/2026` plus a themed calendar picker).
 - **Animated Filtering, Search & Theme** — Spring-animated filter pill bar with live counts, instant search across names, notes, prize pools, URLs, and members, sorting (**Nearest deadline**, **Recently added**, **Event date**), and system-aware light/dark modes.

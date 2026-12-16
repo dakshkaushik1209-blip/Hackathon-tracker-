@@ -159,8 +159,6 @@ export function DashboardView() {
     const base: Record<FilterCategory, number> = {
       all: hackathons.length,
       team: 0,
-      duo: 0,
-      solo: 0,
       thinking: 0,
     };
     for (const h of hackathons) {

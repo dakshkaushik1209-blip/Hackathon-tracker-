@@ -13,16 +13,6 @@ export const CATEGORIES: CategoryMeta[] = [
     dotClass: "bg-light-cat-team dark:bg-dark-cat-team",
   },
   {
-    key: "duo",
-    label: "Duo",
-    dotClass: "bg-light-cat-duo dark:bg-dark-cat-duo",
-  },
-  {
-    key: "solo",
-    label: "Solo",
-    dotClass: "bg-light-cat-solo dark:bg-dark-cat-solo",
-  },
-  {
     key: "thinking",
     label: "Thinking",
     dotClass: "bg-light-cat-thinking dark:bg-dark-cat-thinking",
@@ -30,5 +20,5 @@ export const CATEGORIES: CategoryMeta[] = [
 ];
 
 export function isCommittedCategory(category: HackathonCategory): boolean {
-  return category === "team" || category === "duo" || category === "solo";
+  return category === "team";
 }
