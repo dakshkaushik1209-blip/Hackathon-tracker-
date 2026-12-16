@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Hackathon — Hackathon Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-cat-team': '#006E2D',
+        'light-on-cat-team': '#FFFFFF',
+        'light-cat-team-container': '#7FFC97',
+        'light-on-cat-team-container': '#002109',
+        'light-cat-duo': '#0053DB',
+        'light-on-cat-duo': '#FFFFFF',
+        'light-cat-duo-container': '#DBE1FF',
+        'light-on-cat-duo-container': '#00174B',
+        'light-cat-solo': '#904D00',
+        'light-on-cat-solo': '#FFFFFF',
+        'light-cat-solo-container': '#FFDCC3',
+        'light-on-cat-solo-container': '#2F1500',
+        'light-cat-thinking': '#861FDD',
+        'light-on-cat-thinking': '#FFFFFF',
+        'light-cat-thinking-container': '#F0DBFF',
+        'light-on-cat-thinking-container': '#2C0051',
+        'light-warn-orange': '#A73A00',
+        'light-on-warn-orange': '#FFFFFF',
+        'light-warn-orange-container': '#FFDBCE',
+        'light-on-warn-orange-container': '#370E00',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-cat-team': '#62DF7D',
+        'dark-on-cat-team': '#003914',
+        'dark-cat-team-container': '#005320',
+        'dark-on-cat-team-container': '#7FFC97',
+        'dark-cat-duo': '#B4C5FF',
+        'dark-on-cat-duo': '#002A78',
+        'dark-cat-duo-container': '#003EA8',
+        'dark-on-cat-duo-container': '#DBE1FF',
+        'dark-cat-solo': '#FFB77D',
+        'dark-on-cat-solo': '#4D2600',
+        'dark-cat-solo-container': '#6E3900',
+        'dark-on-cat-solo-container': '#FFDCC3',
+        'dark-cat-thinking': '#DDB8FF',
+        'dark-on-cat-thinking': '#490080',
+        'dark-cat-thinking-container': '#6800B4',
+        'dark-on-cat-thinking-container': '#F0DBFF',
+        'dark-warn-orange': '#FFB599',
+        'dark-on-warn-orange': '#5A1C00',
+        'dark-warn-orange-container': '#7F2B00',
+        'dark-on-warn-orange-container': '#FFDBCE',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'card': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Background Context Header -->
+  <header class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Dashboard</span>
+        </a>
+      </div>
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Modal / Drawer Surface -->
+  <main class="max-w-2xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl">
+    <section aria-labelledby="form-title" class="rounded-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-lg overflow-hidden">
+      <header class="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="form-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Add / Edit Hackathon</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Paste a hackathon link to auto-fill details and track every deadline.</p>
+        </div>
+        <a href="../dashboard/Dashboard.html" aria-label="Close form" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <form id="hackathon-form" class="p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- 1. Hackathon link (paste URL), with an "Auto-fill name" hint -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">1. Hackathon link</span>
+          <input id="hack-url" type="url" value="https://devfolio.co/hackathons/build-for-bharat" placeholder="https://devfolio.co/hackathons/..." aria-describedby="hack-url-hint" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+          <span id="hack-url-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary dark:text-dark-primary flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+            Auto-fill name from URL
+          </span>
+        </label>
+
+        <!-- 2. Name (optional) -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">2. Name <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-normal">(optional)</span></span>
+          <input id="hack-name" type="text" value="Build for Bharat 2026" placeholder="e.g. Build for Bharat 2026" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- 3. My status: Full team / Duo / Solo / Thinking about registering -->
+        <fieldset class="flex flex-col gap-gutter-xs">
+          <legend data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs">3. My status</legend>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="team" checked class="sr-only peer">
+              <span class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant peer-checked:border-light-primary dark:peer-checked:border-dark-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container dark:peer-checked:bg-dark-primary-container dark:peer-checked:text-dark-on-primary-container transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-light-cat-team dark:bg-dark-cat-team" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Full team</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="duo" class="sr-only peer">
+              <span class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant peer-checked:border-light-primary dark:peer-checked:border-dark-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container dark:peer-checked:bg-dark-primary-container dark:peer-checked:text-dark-on-primary-container transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-light-cat-duo dark:bg-dark-cat-duo" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Duo</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="solo" class="sr-only peer">
+              <span class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant peer-checked:border-light-primary dark:peer-checked:border-dark-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container dark:peer-checked:bg-dark-primary-container dark:peer-checked:text-dark-on-primary-container transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-light-cat-solo dark:bg-dark-cat-solo" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Solo</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="status" value="thinking" class="sr-only peer">
+              <span class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant peer-checked:border-light-primary dark:peer-checked:border-dark-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container dark:peer-checked:bg-dark-primary-container dark:peer-checked:text-dark-on-primary-container transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-light-cat-thinking dark:bg-dark-cat-thinking" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Thinking</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 4. Already registered? (toggle) -->
+        <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">4. Already registered?</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Marks the registration deadline as done</span>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="already-registered" type="checkbox" class="sr-only peer">
+            <div class="w-11 h-6 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-light-surface-container-lowest dark:after:bg-dark-surface-container-lowest after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <!-- 5 & 6: Registration deadline & Team formation deadline -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">5. Registration deadline</span>
+            <input type="date" value="2026-12-18" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">6. Team formation deadline</span>
+            <input type="date" value="2026-12-20" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <!-- 7. Event start date and end date -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">7. Event start date</span>
+            <input type="date" value="2026-12-28" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Event end date</span>
+            <input type="date" value="2026-12-30" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <!-- 8. Team size limit (number) and current members (add names) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">8. Team size limit</span>
+              <input id="team-limit" type="number" min="1" max="10" value="4" class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <div class="sm:col-span-2 flex items-center gap-gutter-sm">
+              <label class="flex-1 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Current members</span>
+                <input id="member-input" type="text" placeholder="Type a teammate name..." class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+              <button id="add-member-btn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-container">
+                <span data-design-text-token="label-lg">Add</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="member-chips" class="flex flex-wrap items-center gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 9. Notes -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">9. Notes</span>
+          <textarea rows="3" placeholder="Idea, theme, whom to invite..." class="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">AI-assisted campus transit &amp; accessibility planner. Ask Rohan for backend.</textarea>
+        </label>
+
+        <!-- Actions: Save, Cancel -->
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../dashboard/Dashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </a>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save</span>
+          </button>
+        </footer>
+
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let members = ['Aarav', 'Meera'];
+      const chipsEl = document.getElementById('member-chips');
+      const memberInput = document.getElementById('member-input');
+      const urlInput = document.getElementById('hack-url');
+      const nameInput = document.getElementById('hack-name');
+
+      function getInitials(name) {
+        return name.trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+      }
+
+      function renderMembers() {
+        chipsEl.innerHTML = members.map((m, idx) => `
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-xs pr-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span data-design-text-token="label-sm" class="w-5 h-5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm inline-flex items-center justify-center">${getInitials(m)}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">${m}</span>
+            <button type="button" data-remove="${idx}" aria-label="Remove ${m}" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+        `).join('');
+      }
+
+      document.getElementById('add-member-btn').addEventListener('click', () => {
+        const val = memberInput.value.trim();
+        if (val && !members.includes(val)) {
+          members.push(val);
+          memberInput.value = '';
+          renderMembers();
+        }
+      });
+
+      chipsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove]');
+        if (!btn) return;
+        members.splice(Number(btn.dataset.remove), 1);
+        renderMembers();
+      });
+
+      // Auto-fill name from URL slug
+      urlInput.addEventListener('input', () => {
+        try {
+          const parts = new URL(urlInput.value).pathname.split('/').filter(Boolean);
+          if (parts.length > 0) {
+            const slug = parts[parts.length - 1].replace(/[-_]+/g, ' ');
+            nameInput.value = slug.replace(/\b\w/g, c => c.toUpperCase());
+          }
+        } catch (err) {}
+      });
+
+      document.getElementById('hackathon-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.location.href = '../dashboard/Dashboard.html';
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      try {
+        if (localStorage.getItem('ht-theme') === 'dark') applyTheme(true);
+      } catch (err) {}
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        try { localStorage.setItem('ht-theme', nextDark ? 'dark' : 'light'); } catch (err) {}
+      });
+
+      renderMembers();
+    })();
+  </script>
+
+
+</body></html>

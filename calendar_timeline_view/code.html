@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar / Timeline View — Hackathon Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-cat-team': '#006E2D',
+        'light-on-cat-team': '#FFFFFF',
+        'light-cat-team-container': '#7FFC97',
+        'light-on-cat-team-container': '#002109',
+        'light-cat-duo': '#0053DB',
+        'light-on-cat-duo': '#FFFFFF',
+        'light-cat-duo-container': '#DBE1FF',
+        'light-on-cat-duo-container': '#00174B',
+        'light-cat-solo': '#904D00',
+        'light-on-cat-solo': '#FFFFFF',
+        'light-cat-solo-container': '#FFDCC3',
+        'light-on-cat-solo-container': '#2F1500',
+        'light-cat-thinking': '#861FDD',
+        'light-on-cat-thinking': '#FFFFFF',
+        'light-cat-thinking-container': '#F0DBFF',
+        'light-on-cat-thinking-container': '#2C0051',
+        'light-warn-orange': '#A73A00',
+        'light-on-warn-orange': '#FFFFFF',
+        'light-warn-orange-container': '#FFDBCE',
+        'light-on-warn-orange-container': '#370E00',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-cat-team': '#62DF7D',
+        'dark-on-cat-team': '#003914',
+        'dark-cat-team-container': '#005320',
+        'dark-on-cat-team-container': '#7FFC97',
+        'dark-cat-duo': '#B4C5FF',
+        'dark-on-cat-duo': '#002A78',
+        'dark-cat-duo-container': '#003EA8',
+        'dark-on-cat-duo-container': '#DBE1FF',
+        'dark-cat-solo': '#FFB77D',
+        'dark-on-cat-solo': '#4D2600',
+        'dark-cat-solo-container': '#6E3900',
+        'dark-on-cat-solo-container': '#FFDCC3',
+        'dark-cat-thinking': '#DDB8FF',
+        'dark-on-cat-thinking': '#490080',
+        'dark-cat-thinking-container': '#6800B4',
+        'dark-on-cat-thinking-container': '#F0DBFF',
+        'dark-warn-orange': '#FFB599',
+        'dark-on-warn-orange': '#5A1C00',
+        'dark-warn-orange-container': '#7F2B00',
+        'dark-on-warn-orange-container': '#FFDBCE',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'card': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Next-Deadline Banner -->
+  <div class="bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container px-gutter-md sm:px-gutter-xl py-gutter-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-sm text-center">
+      <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">notifications_active</span>
+      <p data-design-text-token="label-lg" class="font-label text-label-lg text-balance">
+        Next: Build for Bharat registration closes in 2 days (18 Dec)
+      </p>
+    </div>
+  </div>
+
+  <!-- Top App Bar (matches Dashboard shell) -->
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px] sm:text-[20px]" aria-hidden="true">terminal</span>
+        </div>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Hackathon Tracker</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <!-- View Switcher: List | Timeline -->
+        <nav aria-label="View mode" class="inline-flex items-center p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">List</span>
+          </a>
+          <a href="CalendarTimeline.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Timeline</span>
+          </a>
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <!-- Primary CTA -->
+        <a href="../add-edit-hackathon/AddEditHackathon.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Hackathon</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl pb-24 sm:pb-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Calendar Header + Legend -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface">December 2026</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">Today: 16 Dec</span>
+      </div>
+
+      <!-- Color Legend by Type -->
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Registration deadline</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-warn-orange dark:bg-dark-warn-orange" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Team formation</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-cat-team dark:bg-dark-cat-team" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Event dates</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Split: Month Calendar + Selected Date Details -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+
+      <!-- Month Calendar Grid (2 cols on desktop) -->
+      <section aria-label="December 2026 calendar" class="lg:col-span-2 rounded-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg sm:p-gutter-xl">
+        <div class="grid grid-cols-7 gap-gutter-xs mb-gutter-sm text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Mon</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Tue</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Wed</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Thu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Fri</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Sat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Sun</span>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Selected Day Detail Panel (1 col on desktop) -->
+      <aside aria-labelledby="day-detail-heading" class="rounded-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+          <div>
+            <h3 id="day-detail-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">18 Dec 2026</h3>
+            <p id="day-detail-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1 deadline due</p>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">event_note</span>
+        </header>
+
+        <div id="day-events-list" class="flex flex-col gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Mobile Floating Action Button -->
+  <a href="../add-edit-hackathon/AddEditHackathon.html" aria-label="Add Hackathon" class="sm:hidden fixed bottom-gutter-xl right-gutter-xl z-30 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shadow-lg">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+    <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Hackathon</span>
+  </a>
+
+  <script>
+    (function () {
+      // December 2026 starts on Tuesday (index 1 in Mon=0..Sun=6) and has 31 days.
+      const EVENTS_BY_DAY = {
+        12: [{ name: 'ClimateTech Open', type: 'reg', label: 'Registration deadline', status: 'Registered' }],
+        14: [{ name: 'ETHIndia Winter Sprint', type: 'reg', label: 'Registration deadline', status: 'Registered' }],
+        18: [{ name: 'Build for Bharat 2026', type: 'reg', label: 'Registration deadline', status: 'Not registered' }],
+        19: [
+          { name: 'Campus FinTech Hack', type: 'reg', label: 'Registration deadline', status: 'Registered' },
+          { name: 'ClimateTech Open', type: 'team', label: 'Team formation deadline', status: 'Duo complete' }
+        ],
+        20: [{ name: 'Build for Bharat 2026', type: 'team', label: 'Team formation deadline', status: '2 of 4 members' }],
+        21: [{ name: 'Campus FinTech Hack', type: 'team', label: 'Team formation deadline', status: '1 of 2 members' }],
+        22: [{ name: 'ETHIndia Winter Sprint', type: 'team', label: 'Team formation deadline', status: 'Full team' }],
+        23: [{ name: 'OpenSource AI Weekend', type: 'reg', label: 'Registration deadline', status: 'Thinking' }],
+        25: [{ name: 'OpenSource AI Weekend', type: 'team', label: 'Team formation deadline', status: 'Thinking' }],
+        26: [{ name: 'Campus FinTech Hack', type: 'event', label: 'Event Day 1', status: '26 – 27 Dec' }],
+        27: [{ name: 'Campus FinTech Hack', type: 'event', label: 'Event Day 2', status: '26 – 27 Dec' }],
+        28: [{ name: 'Build for Bharat 2026', type: 'event', label: 'Event Day 1', status: '28 – 30 Dec' }],
+        29: [{ name: 'Build for Bharat 2026', type: 'event', label: 'Event Day 2', status: '28 – 30 Dec' }],
+        30: [{ name: 'Build for Bharat 2026', type: 'event', label: 'Event Day 3', status: '28 – 30 Dec' }]
+      };
+
+      const DOT_CLASS = {
+        reg: 'bg-light-error dark:bg-dark-error',
+        team: 'bg-light-warn-orange dark:bg-dark-warn-orange',
+        event: 'bg-light-cat-team dark:bg-dark-cat-team'
+      };
+
+      const BADGE_CLASS = {
+        reg: 'bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container',
+        team: 'bg-light-warn-orange-container text-light-on-warn-orange-container dark:bg-dark-warn-orange-container dark:text-dark-on-warn-orange-container',
+        event: 'bg-light-cat-team-container text-light-on-cat-team-container dark:bg-dark-cat-team-container dark:text-dark-on-cat-team-container'
+      };
+
+      let selectedDay = 18;
+
+      function renderCalendar() {
+        const grid = document.getElementById('calendar-grid');
+        let html = '';
+
+        // Leading empty cell for Monday (Dec 1, 2026 is Tuesday)
+        html += `<div class="min-h-[68px] sm:min-h-[80px] rounded p-gutter-xs bg-light-surface-container-low/40 dark:bg-dark-surface-container/30"></div>`;
+
+        for (let day = 1; day <= 31; day++) {
+          const events = EVENTS_BY_DAY[day] || [];
+          const isToday = day === 16;
+          const isSelected = day === selectedDay;
+
+          const cellBorder = isSelected
+            ? 'border-light-primary dark:border-dark-primary ring-1 ring-light-primary dark:ring-dark-primary bg-light-primary-container/15 dark:bg-dark-primary-container/25'
+            : 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container hover:border-light-primary dark:hover:border-dark-primary';
+
+          html += `
+            <button
+              type="button"
+              data-day="${day}"
+              class="min-h-[68px] sm:min-h-[80px] rounded p-gutter-xs sm:p-gutter-sm border flex flex-col items-start justify-between text-left transition-colors duration-state-change ${cellBorder}"
+            >
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums ${isToday ? 'px-gutter-xs rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary' : 'text-light-on-surface dark:text-dark-on-surface'}">${day}</span>
+              <div class="flex flex-wrap items-center gap-gutter-xs w-full">
+                ${events.map(ev => `<span class="w-2 h-2 rounded-full ${DOT_CLASS[ev.type]}" title="${ev.name}: ${ev.label}"></span>`).join('')}
+              </div>
+            </button>
+          `;
+        }
+
+        grid.innerHTML = html;
+      }
+
+      function renderDayDetail() {
+        const heading = document.getElementById('day-detail-heading');
+        const sub = document.getElementById('day-detail-sub');
+        const list = document.getElementById('day-events-list');
+
+        const events = EVENTS_BY_DAY[selectedDay] || [];
+        heading.textContent = `${selectedDay} Dec 2026`;
+        sub.textContent = events.length === 0 ? 'No deadlines or events' : `${events.length} ${events.length === 1 ? 'item' : 'items'} scheduled`;
+
+        if (events.length === 0) {
+          list.innerHTML = `<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nothing due on this date. Pick a highlighted day on the calendar to inspect deadlines.</p>`;
+          return;
+        }
+
+        list.innerHTML = events.map(ev => `
+          <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${ev.name}</h4>
+              <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full ${BADGE_CLASS[ev.type]}">${ev.label}</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${ev.status}</p>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('calendar-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-day]');
+        if (!btn) return;
+        selectedDay = Number(btn.dataset.day);
+        renderCalendar();
+        renderDayDetail();
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      try {
+        if (localStorage.getItem('ht-theme') === 'dark') applyTheme(true);
+      } catch (err) {}
+      themeBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        try { localStorage.setItem('ht-theme', nextDark ? 'dark' : 'light'); } catch (err) {}
+      });
+
+      renderCalendar();
+      renderDayDetail();
+    })();
+  </script>
+
+
+</body></html>
