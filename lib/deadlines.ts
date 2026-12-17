@@ -14,14 +14,11 @@ import type {
 } from "@/types/hackathon";
 
 const URGENCY_BADGE_CLASS: Record<UrgencyLevel, string> = {
-  overdue:
-    "bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-80",
+  overdue: "bg-surface-subtle text-ink-muted border border-border",
   critical:
-    "bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container",
-  soon:
-    "bg-light-warn-orange-container text-light-on-warn-orange-container dark:bg-dark-warn-orange-container dark:text-dark-on-warn-orange-container",
-  normal:
-    "bg-light-surface-container-low text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant",
+    "bg-[var(--status-critical-bg)] text-[var(--status-critical-ink)] border border-[var(--status-critical-border)]",
+  soon: "bg-[var(--status-soon-bg)] text-[var(--status-soon-ink)] border border-[var(--status-soon-border)]",
+  normal: "bg-surface-subtle text-ink-muted border border-border",
 };
 
 export function parseDateOnly(dateStr: string | null): Date | null {
@@ -262,7 +259,7 @@ export function getNextDeadlineBannerText(
 ): string {
   const upcoming = getUrgentItems(hackathons, referenceDate);
   if (upcoming.length === 0) {
-    return "All upcoming hackathon deadlines are clear.";
+    return "No upcoming deadlines.";
   }
   const next = upcoming[0];
   const when =
@@ -271,5 +268,5 @@ export function getNextDeadlineBannerText(
       : next.days === 1
         ? "tomorrow"
         : `in ${next.days} days`;
-  return `Next: ${next.hackathonName} ${next.bannerVerb} ${when} (${formatShortDate(next.date)})`;
+  return `${next.hackathonName} ${next.bannerVerb} ${when} (${formatShortDate(next.date)})`;
 }

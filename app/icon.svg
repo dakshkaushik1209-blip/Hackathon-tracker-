@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #1C5675; }
+    .fg { stroke: #FAF8F5; }
+    .flag { fill: #FAF8F5; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #63A6C7; }
+      .fg { stroke: #141311; }
+      .flag { fill: #141311; }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="6.5" />
+  <rect class="fg" x="7.8" y="10" width="16.4" height="14.8" rx="2.2" stroke-width="2" />
+  <path class="fg" d="M11.8 7.4V10.6M20.2 7.4V10.6M8.2 13.6H23.8M12.6 15.8V22" stroke-width="1.9" stroke-linecap="round" />
+  <path class="flag" d="M12.6 15.6L20.4 17.7L12.6 19.9V15.6Z" />
+</svg>

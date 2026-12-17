@@ -1,7 +1,6 @@
 "use client";
 
-import { Sparkles, Trophy, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { Link2, Trophy, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { DateInput } from "@/components/DateInput";
 import { MemberChips } from "@/components/MemberChips";
@@ -35,22 +34,20 @@ export function HackathonModal({
   onClose,
   onSave,
 }: HackathonModalProps) {
+  if (!isOpen) return null;
+
   const formKey = editingHackathon
     ? `edit-${editingHackathon.id}-${editingHackathon.createdAt}`
     : `new-${defaultCategory}`;
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <HackathonModalDialog
-          key={formKey}
-          editingHackathon={editingHackathon}
-          defaultCategory={defaultCategory}
-          onClose={onClose}
-          onSave={onSave}
-        />
-      )}
-    </AnimatePresence>
+    <HackathonModalDialog
+      key={formKey}
+      editingHackathon={editingHackathon}
+      defaultCategory={defaultCategory}
+      onClose={onClose}
+      onSave={onSave}
+    />
   );
 }
 
@@ -162,12 +159,12 @@ function HackathonModalDialog({
       name.trim() || extractHostnameName(normalizedUrl) || "";
 
     if (!resolvedName) {
-      setError("Enter a hackathon name or paste a valid link to auto-fill.");
+      setError("Enter a hackathon name or paste a link to fill it.");
       return;
     }
 
     if (eventStart && eventEnd && eventEnd < eventStart) {
-      setError("Event end date must be on or after the event start date.");
+      setError("Event end date must be on or after the start date.");
       return;
     }
 
@@ -199,73 +196,55 @@ function HackathonModalDialog({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-xl bg-black/50 backdrop-blur-[2px]"
+    <div
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/45"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <motion.section
+      <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="form-title"
-        initial={{ opacity: 0, scale: 0.96, y: 10 }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] },
-        }}
-        exit={{
-          opacity: 0,
-          scale: 0.97,
-          y: 6,
-          transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
-        }}
-        className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden origin-center"
+        className="animate-surface-in w-full max-w-2xl max-h-[90vh] flex flex-col rounded-lg bg-surface border border-border shadow-xl overflow-hidden"
       >
-        <header className="flex items-start justify-between gap-gutter-md p-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant shrink-0">
-          <div className="flex flex-col gap-gutter-xs">
+        <header className="flex items-start justify-between gap-4 px-5 py-4 border-b border-border shrink-0">
+          <div className="flex flex-col gap-0.5">
             <h2
               id="form-title"
-              className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+              className="font-display text-[20px] font-medium tracking-[-0.02em] text-ink"
             >
-              {editingHackathon ? "Edit Hackathon" : "Add Hackathon"}
+              {editingHackathon ? "Edit hackathon" : "Add hackathon"}
             </h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Paste a hackathon link to auto-fill details and track every
-              deadline.
+            <p className="font-sans text-[13px] text-ink-muted">
+              Paste a link to fill the name, then add your deadlines.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="pressable inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
+            className="ui-press inline-flex items-center justify-center w-9 h-9 rounded-md text-ink-muted hover:text-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <X className="w-5 h-5" aria-hidden="true" />
+            <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </header>
 
         <form
           onSubmit={handleSubmit}
-          className="p-gutter-xl flex flex-col gap-gutter-lg overflow-y-auto"
+          className="p-5 flex flex-col gap-4 overflow-y-auto"
         >
           {error && (
             <div
               role="alert"
-              className="px-gutter-md py-gutter-sm rounded bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container font-body text-body-sm"
+              className="px-3 py-2 rounded-md border border-[var(--status-critical-border)] bg-[var(--status-critical-bg)] text-[var(--status-critical-ink)] font-sans text-[13px]"
             >
               {error}
             </div>
           )}
 
-          <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <label className="flex flex-col gap-1.5">
+            <span className="font-sans text-[13px] font-medium text-ink">
               1. Hackathon link
             </span>
             <input
@@ -275,22 +254,22 @@ function HackathonModalDialog({
               onChange={(e) => handleUrlChange(e.target.value)}
               placeholder="https://devfolio.co/hackathons/..."
               aria-describedby="hack-url-hint"
-              className="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+              className="w-full min-h-[44px] sm:min-h-[38px] rounded-md px-3 py-2 bg-surface border border-border text-ink placeholder:text-ink-faint font-sans text-[14px] focus:border-accent focus:ring-1 focus:ring-accent"
             />
             <span
               id="hack-url-hint"
-              className="font-body text-body-sm text-light-primary dark:text-dark-primary flex items-center gap-gutter-xs"
+              className="font-sans text-[12px] text-ink-muted flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              Auto-fills name from URL hostname if name is empty
+              <Link2 className="w-3.5 h-3.5 text-accent-ink" strokeWidth={1.75} aria-hidden="true" />
+              <span>Fills the name from the domain if left blank</span>
             </span>
           </label>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
-            <label className="sm:col-span-2 flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label className="sm:col-span-2 flex flex-col gap-1.5">
+              <span className="font-sans text-[13px] font-medium text-ink">
                 2. Name{" "}
-                <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant font-normal">
+                <span className="text-ink-faint font-normal">
                   (auto-filled if blank)
                 </span>
               </span>
@@ -301,34 +280,35 @@ function HackathonModalDialog({
                   setName(e.target.value);
                   setNameManuallyEdited(e.target.value.trim().length > 0);
                 }}
-                placeholder="e.g. Build for Bharat 2026"
-                className="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+                placeholder="e.g. ETHIndia Winter Sprint"
+                className="w-full min-h-[44px] sm:min-h-[38px] rounded-md px-3 py-2 bg-surface border border-border text-ink placeholder:text-ink-faint font-sans text-[14px] focus:border-accent focus:ring-1 focus:ring-accent"
               />
             </label>
 
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface flex items-center gap-1.5">
+            <label className="flex flex-col gap-1.5">
+              <span className="font-sans text-[13px] font-medium text-ink flex items-center gap-1.5">
                 <Trophy
-                  className="w-3.5 h-3.5 text-light-cat-solo dark:text-dark-cat-solo"
+                  className="w-3.5 h-3.5 text-[var(--status-prize-ink)]"
+                  strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                Prize pool
+                <span>Prize pool</span>
               </span>
               <input
                 type="text"
                 value={prizePool}
                 onChange={(e) => setPrizePool(e.target.value)}
-                placeholder="e.g. $25,000 / ₹5L"
-                className="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+                placeholder="e.g. ₹5,00,000"
+                className="w-full min-h-[44px] sm:min-h-[38px] rounded-md px-3 py-2 bg-surface border border-border text-ink placeholder:text-ink-faint font-mono text-[13px] focus:border-accent focus:ring-1 focus:ring-accent"
               />
             </label>
           </div>
 
-          <fieldset className="flex flex-col gap-gutter-xs">
-            <legend className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs">
-              3. My status
+          <fieldset className="flex flex-col gap-1.5">
+            <legend className="font-sans text-[13px] font-medium text-ink mb-1.5">
+              3. Status
             </legend>
-            <div className="grid grid-cols-2 gap-gutter-sm">
+            <div className="grid grid-cols-2 gap-2">
               {CATEGORIES.map((cat) => (
                 <label key={cat.key} className="cursor-pointer">
                   <input
@@ -339,43 +319,42 @@ function HackathonModalDialog({
                     onChange={() => handleCategoryChange(cat.key)}
                     className="sr-only peer"
                   />
-                  <span className="pressable flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant peer-checked:border-light-primary dark:peer-checked:border-dark-primary peer-checked:bg-light-primary-container peer-checked:text-light-on-primary-container dark:peer-checked:bg-dark-primary-container dark:peer-checked:text-dark-on-primary-container">
+                  <span className="ui-press flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-md border border-border bg-surface text-ink-muted peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent font-sans text-[13px] font-medium">
                     <span
                       className={`w-2 h-2 rounded-full ${cat.dotClass}`}
                       aria-hidden="true"
                     />
-                    <span className="font-label text-label-lg">
-                      {cat.label}
-                    </span>
+                    <span>{cat.label}</span>
                   </span>
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <div className="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div className="flex items-center justify-between gap-4 p-3 rounded-md bg-surface-subtle border border-border">
             <div className="flex flex-col">
-              <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                4. Already registered?
+              <span className="font-sans text-[13px] font-medium text-ink">
+                4. Already registered
               </span>
-              <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span className="font-sans text-[12px] text-ink-muted">
                 {isCommittedCategory(category)
-                  ? "Auto-enabled for Full team"
+                  ? "Checked automatically for Full team"
                   : "Marks the registration deadline as done"}
               </span>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer">
+            <label className="relative inline-flex items-center cursor-pointer min-h-[44px] sm:min-h-0">
               <input
                 type="checkbox"
                 checked={registered}
                 onChange={(e) => setRegistered(e.target.checked)}
+                aria-label="Already registered"
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-light-surface-container-lowest dark:after:bg-dark-surface-container-lowest after:transition-transform peer-checked:after:translate-x-5" />
+              <div className="w-11 h-6 rounded-full bg-border-strong peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5" />
             </label>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <DateInput
               label="5. Registration deadline"
               value={registrationDeadline}
@@ -393,7 +372,7 @@ function HackathonModalDialog({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <DateInput
               label="7. Event start date"
               value={eventStart}
@@ -412,10 +391,10 @@ function HackathonModalDialog({
             />
           </div>
 
-          <div className="flex flex-col gap-gutter-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
-              <label className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-sans text-[13px] font-medium text-ink">
                   8. Team size limit
                 </span>
                 <input
@@ -428,13 +407,13 @@ function HackathonModalDialog({
                     setLimitManuallyEdited(true);
                   }}
                   placeholder="4"
-                  className="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+                  className="w-full min-h-[44px] sm:min-h-[38px] rounded-md px-3 py-2 bg-surface border border-border text-ink font-mono text-[13px] focus:border-accent focus:ring-1 focus:ring-accent"
                 />
               </label>
 
-              <div className="sm:col-span-2 flex items-end gap-gutter-sm">
-                <label className="flex-1 flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              <div className="sm:col-span-2 flex items-end gap-2">
+                <label className="flex-1 flex flex-col gap-1.5">
+                  <span className="font-sans text-[13px] font-medium text-ink">
                     Current members
                   </span>
                   <input
@@ -447,14 +426,14 @@ function HackathonModalDialog({
                         handleAddMember();
                       }
                     }}
-                    placeholder="Type a teammate name..."
-                    className="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+                    placeholder="Add teammate name..."
+                    className="w-full min-h-[44px] sm:min-h-[38px] rounded-md px-3 py-2 bg-surface border border-border text-ink placeholder:text-ink-faint font-sans text-[14px] focus:border-accent focus:ring-1 focus:ring-accent"
                   />
                 </label>
                 <button
                   type="button"
                   onClick={handleAddMember}
-                  className="pressable px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
+                  className="ui-press min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-md border border-border bg-surface-subtle text-ink font-sans text-[13px] font-medium hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   Add
                 </button>
@@ -466,36 +445,36 @@ function HackathonModalDialog({
             )}
           </div>
 
-          <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          <label className="flex flex-col gap-1.5">
+            <span className="font-sans text-[13px] font-medium text-ink">
               9. Notes
             </span>
             <textarea
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Idea, theme, whom to invite..."
-              className="w-full rounded px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"
+              placeholder="Track, project idea, teammates to ask..."
+              className="w-full rounded-md px-3 py-2 bg-surface border border-border text-ink placeholder:text-ink-faint font-sans text-[14px] focus:border-accent focus:ring-1 focus:ring-accent"
             />
           </label>
 
-          <footer className="flex items-center justify-end gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <footer className="flex items-center justify-end gap-2 pt-3 border-t border-border">
             <button
               type="button"
               onClick={onClose}
-              className="pressable inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-lg"
+              className="ui-press inline-flex items-center justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md bg-surface text-ink-muted border border-border hover:bg-surface-subtle hover:text-ink font-sans text-[13px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="pressable inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg"
+              className="ui-press inline-flex items-center justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md bg-ink text-bg hover:opacity-90 font-sans text-[13px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               {editingHackathon ? "Save changes" : "Save hackathon"}
             </button>
           </footer>
         </form>
-      </motion.section>
-    </motion.div>
+      </section>
+    </div>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { MotionConfig } from "motion/react";
 import {
   createContext,
   useCallback,
@@ -100,11 +99,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <ThemeContext.Provider value={{ theme, mounted, toggleTheme }}>
-        {children}
-      </ThemeContext.Provider>
-    </MotionConfig>
+    <ThemeContext.Provider value={{ theme, mounted, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
   );
 }
 

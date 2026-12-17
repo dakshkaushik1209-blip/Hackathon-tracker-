@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CategorySection } from "@/components/CategorySection";
 import { EmptyState } from "@/components/EmptyState";
 import { FilterBar } from "@/components/FilterBar";
 import { HackathonModal } from "@/components/HackathonModal";
 import { Header } from "@/components/Header";
 import { StatsRow } from "@/components/StatsRow";
+import { ToastRegion, type ToastItem } from "@/components/Toast";
 import { TopDeadlineBanner } from "@/components/TopDeadlineBanner";
 import { UrgentStrip } from "@/components/UrgentStrip";
 import { CATEGORIES, isCommittedCategory } from "@/lib/categories";
@@ -16,7 +17,14 @@ import {
   getUrgentItems,
   parseDateOnly,
 } from "@/lib/deadlines";
-import { add, createId, getAll, remove, update } from "@/lib/storage";
+import {
+  add,
+  createId,
+  getAll,
+  remove,
+  replaceAll,
+  update,
+} from "@/lib/storage";
 import type {
   FilterCategory,
   Hackathon,
@@ -40,6 +48,32 @@ export function DashboardView() {
   const [defaultModalCategory, setDefaultModalCategory] =
     useState<HackathonCategory>("team");
 
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const toastTimers = useRef<Map<string, ReturnType<typeof setTimeout>>>(
+    new Map()
+  );
+
+  const dismissToast = useCallback((id: string) => {
+    const timer = toastTimers.current.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      toastTimers.current.delete(id);
+    }
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const pushToast = useCallback(
+    (message: string, onUndo?: () => void) => {
+      const id = createId();
+      setToasts((prev) => [...prev.slice(-2), { id, message, onUndo }]);
+      const timer = setTimeout(() => {
+        dismissToast(id);
+      }, 4500);
+      toastTimers.current.set(id, timer);
+    },
+    [dismissToast]
+  );
+
   useEffect(() => {
     let active = true;
     getAll().then((items) => {
@@ -47,8 +81,11 @@ export function DashboardView() {
       setHackathons(items);
       setLoaded(true);
     });
+    const timers = toastTimers.current;
     return () => {
       active = false;
+      timers.forEach((timer) => clearTimeout(timer));
+      timers.clear();
     };
   }, []);
 
@@ -71,13 +108,15 @@ export function DashboardView() {
           setHackathons((prev) =>
             prev.map((h) => (h.id === editingId ? updatedItem : h))
           );
+          pushToast(`Saved changes to ${updatedItem.name}`);
         }
       } else {
         const created = await add(draft);
         setHackathons((prev) => [created, ...prev]);
+        pushToast(`Added ${created.name}`);
       }
     },
-    []
+    [pushToast]
   );
 
   const handleToggleRegistered = useCallback(
@@ -91,12 +130,18 @@ export function DashboardView() {
         )
       );
       await update(id, { registered: nextRegistered });
+      pushToast(
+        nextRegistered
+          ? `Marked ${target.name} as registered`
+          : `Marked ${target.name} as not registered`
+      );
     },
-    [hackathons]
+    [hackathons, pushToast]
   );
 
   const handleChangeCategory = useCallback(
     async (id: string, category: HackathonCategory) => {
+      const target = hackathons.find((h) => h.id === id);
       const nextRegistered = isCommittedCategory(category);
       setHackathons((prev) =>
         prev.map((h) =>
@@ -104,8 +149,13 @@ export function DashboardView() {
         )
       );
       await update(id, { category, registered: nextRegistered });
+      if (target) {
+        const label =
+          CATEGORIES.find((c) => c.key === category)?.label ?? category;
+        pushToast(`Moved ${target.name} to ${label}`);
+      }
     },
-    []
+    [hackathons, pushToast]
   );
 
   const handleAddMember = useCallback(
@@ -143,17 +193,38 @@ export function DashboardView() {
     [hackathons]
   );
 
-  const handleDelete = useCallback(async (id: string) => {
-    setHackathons((prev) => prev.filter((h) => h.id !== id));
-    await remove(id);
-  }, []);
+  const handleDelete = useCallback(
+    async (id: string) => {
+      const index = hackathons.findIndex((h) => h.id === id);
+      const removedItem = index >= 0 ? hackathons[index] : null;
+      setHackathons((prev) => prev.filter((h) => h.id !== id));
+      await remove(id);
+
+      if (removedItem) {
+        pushToast(`Removed ${removedItem.name}`, () => {
+          setHackathons((current) => {
+            if (current.some((h) => h.id === removedItem.id)) return current;
+            const restored = [...current];
+            restored.splice(
+              Math.min(index, restored.length),
+              0,
+              removedItem
+            );
+            void replaceAll(restored);
+            return restored;
+          });
+        });
+      }
+    },
+    [hackathons, pushToast]
+  );
+
+  const urgentItems = useMemo(() => getUrgentItems(hackathons), [hackathons]);
 
   const bannerText = useMemo(
     () => getNextDeadlineBannerText(hackathons),
     [hackathons]
   );
-
-  const urgentItems = useMemo(() => getUrgentItems(hackathons), [hackathons]);
 
   const counts = useMemo<Record<FilterCategory, number>>(() => {
     const base: Record<FilterCategory, number> = {
@@ -213,54 +284,61 @@ export function DashboardView() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <TopDeadlineBanner text={bannerText} />
+      <TopDeadlineBanner
+        text={bannerText}
+        hasUpcoming={urgentItems.length > 0}
+      />
       <Header onAddClick={() => openAddModal("team")} />
 
-      <main className="w-full max-w-7xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl pb-24 sm:pb-gutter-xl flex flex-col gap-section">
-        <StatsRow hackathons={hackathons} />
-
-        <UrgentStrip items={urgentItems} />
-
-        <FilterBar
-          activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
-          counts={counts}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-        />
-
+      <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-24 sm:pb-12 flex flex-col gap-8">
         {!loaded ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
-            {[0, 1].map((idx) => (
-              <div
-                key={idx}
-                className="h-64 rounded-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant animate-pulse"
-              />
-            ))}
+          <div className="flex flex-col gap-8" aria-label="Loading dashboard">
+            <div className="h-24 rounded-lg bg-surface border border-border animate-pulse" />
+            <div className="h-32 rounded-lg bg-surface border border-border animate-pulse" />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="h-64 rounded-lg bg-surface border border-border animate-pulse" />
+              <div className="h-64 rounded-lg bg-surface border border-border animate-pulse" />
+            </div>
           </div>
-        ) : hackathons.length === 0 ? (
-          <EmptyState onAddClick={() => openAddModal("team")} />
         ) : (
-          <div className="flex flex-col gap-section">
-            {visibleCategories.map((cat) => (
-              <CategorySection
-                key={cat.key}
-                category={cat}
-                items={filteredAndSorted.filter((h) => h.category === cat.key)}
-                allHackathons={hackathons}
-                isFilteredEmpty={searchQuery.trim().length > 0}
-                onAddInCategory={openAddModal}
-                onToggleRegistered={handleToggleRegistered}
-                onChangeCategory={handleChangeCategory}
-                onAddMember={handleAddMember}
-                onRemoveMember={handleRemoveMember}
-                onEdit={openEditModal}
-                onDelete={handleDelete}
-              />
-            ))}
-          </div>
+          <>
+            <StatsRow hackathons={hackathons} />
+
+            <UrgentStrip items={urgentItems} />
+
+            <FilterBar
+              activeFilter={activeFilter}
+              onFilterChange={setActiveFilter}
+              counts={counts}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+            />
+
+            {hackathons.length === 0 ? (
+              <EmptyState onAddClick={() => openAddModal("team")} />
+            ) : (
+              <div className="flex flex-col gap-8">
+                {visibleCategories.map((cat) => (
+                  <CategorySection
+                    key={cat.key}
+                    category={cat}
+                    items={filteredAndSorted.filter((h) => h.category === cat.key)}
+                    allHackathons={hackathons}
+                    isFilteredEmpty={searchQuery.trim().length > 0}
+                    onAddInCategory={openAddModal}
+                    onToggleRegistered={handleToggleRegistered}
+                    onChangeCategory={handleChangeCategory}
+                    onAddMember={handleAddMember}
+                    onRemoveMember={handleRemoveMember}
+                    onEdit={openEditModal}
+                    onDelete={handleDelete}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </main>
 
@@ -271,6 +349,8 @@ export function DashboardView() {
         onClose={() => setModalOpen(false)}
         onSave={handleSaveHackathon}
       />
+
+      <ToastRegion toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

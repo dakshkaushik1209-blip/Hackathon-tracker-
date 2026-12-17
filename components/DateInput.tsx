@@ -15,7 +15,6 @@ import {
   subMonths,
 } from "date-fns";
 import { Calendar, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 
 interface DateInputProps {
@@ -169,7 +168,6 @@ export function DateInput({
   const monthStart = startOfMonth(viewMonth);
   const monthEnd = endOfMonth(viewMonth);
   const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
-  // Monday = 0 .. Sunday = 6
   const leadingEmptyDays = (getDay(monthStart) + 6) % 7;
 
   const pickDate = (day: Date) => {
@@ -194,11 +192,8 @@ export function DateInput({
       : `top-full mt-1.5 ${popoverAlign === "right" ? "origin-top-right" : "origin-top-left"}`;
 
   return (
-    <div ref={containerRef} className="relative flex flex-col gap-gutter-xs">
-      <label
-        htmlFor={inputId}
-        className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
-      >
+    <div ref={containerRef} className="relative flex flex-col gap-1.5">
+      <label htmlFor={inputId} className="font-sans text-[13px] font-medium text-ink">
         {label}
       </label>
 
@@ -213,10 +208,10 @@ export function DateInput({
           placeholder="dd/mm/yyyy"
           maxLength={10}
           aria-invalid={invalidInput}
-          className={`w-full rounded pl-gutter-md pr-16 py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline font-mono text-mono-sm focus:ring-1 ${
+          className={`w-full min-h-[44px] sm:min-h-[38px] rounded-md pl-3 pr-16 py-2 bg-surface border text-ink placeholder:text-ink-faint font-mono text-[13px] focus:ring-1 ${
             invalidInput
-              ? "border-light-error dark:border-dark-error focus:border-light-error dark:focus:border-dark-error focus:ring-light-error dark:focus:ring-dark-error"
-              : "border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary"
+              ? "border-[var(--status-critical-bar)] focus:border-[var(--status-critical-bar)] focus:ring-[var(--status-critical-bar)]"
+              : "border-border focus:border-accent focus:ring-accent"
           }`}
         />
 
@@ -226,9 +221,9 @@ export function DateInput({
               type="button"
               onClick={clearDate}
               aria-label={`Clear ${label}`}
-              className="pressable p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"
+              className="ui-press p-1.5 rounded text-ink-faint hover:text-[var(--status-critical-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <X className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             </button>
           )}
           <button
@@ -236,129 +231,109 @@ export function DateInput({
             onClick={() => setOpen((prev) => !prev)}
             aria-label={`Open calendar for ${label}`}
             aria-expanded={open}
-            className="pressable p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+            className="ui-press p-1.5 rounded text-ink-faint hover:text-ink hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <Calendar className="w-4 h-4" aria-hidden="true" />
+            <Calendar className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {invalidInput && (
-        <span className="font-body text-label-sm text-light-error dark:text-dark-error">
+        <span className="font-sans text-[12px] text-[var(--status-critical-ink)]">
           Enter a valid date as dd/mm/yyyy
         </span>
       )}
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.96,
-              y: popoverDirection === "up" ? 4 : -4,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] },
-            }}
-            exit={{
-              opacity: 0,
-              scale: 0.96,
-              y: popoverDirection === "up" ? 4 : -4,
-              transition: { duration: 0.12, ease: [0.23, 1, 0.32, 1] },
-            }}
-            className={`absolute z-40 w-72 rounded-card p-3 bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl ${alignClass} ${directionClass}`}
-          >
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <button
-                type="button"
-                onClick={() => setViewMonth((m) => subMonths(m, 1))}
-                aria-label="Previous month"
-                className="pressable p-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface"
+      {open && (
+        <div
+          className={`animate-surface-in absolute z-40 w-72 rounded-lg p-3 bg-surface border border-border shadow-lg ${alignClass} ${directionClass}`}
+        >
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <button
+              type="button"
+              onClick={() => setViewMonth((m) => subMonths(m, 1))}
+              aria-label="Previous month"
+              className="ui-press p-1.5 rounded-md hover:bg-surface-subtle text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <ChevronLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+            <span className="font-sans text-[13px] font-medium text-ink">
+              {format(viewMonth, "MMMM yyyy")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setViewMonth((m) => addMonths(m, 1))}
+              aria-label="Next month"
+              className="ui-press p-1.5 rounded-md hover:bg-surface-subtle text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <ChevronRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1 mb-1 text-center">
+            {WEEKDAYS.map((day) => (
+              <span
+                key={day}
+                className="font-mono text-[11px] text-ink-faint py-1"
               >
-                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                {format(viewMonth, "MMMM yyyy")}
+                {day}
               </span>
-              <button
-                type="button"
-                onClick={() => setViewMonth((m) => addMonths(m, 1))}
-                aria-label="Next month"
-                className="pressable p-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface"
-              >
-                <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
+            ))}
+          </div>
 
-            <div className="grid grid-cols-7 gap-1 mb-1 text-center">
-              {WEEKDAYS.map((day) => (
-                <span
-                  key={day}
-                  className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-1"
+          <div className="grid grid-cols-7 gap-1">
+            {Array.from({ length: leadingEmptyDays }).map((_, idx) => (
+              <span key={`empty-${idx}`} aria-hidden="true" />
+            ))}
+
+            {days.map((day) => {
+              const dayStart = startOfDay(day);
+              const disabled = minDateObj !== null && dayStart < minDateObj;
+              const isSelected =
+                validSelected !== null && isSameDay(dayStart, validSelected);
+              const isToday = isSameDay(dayStart, today);
+
+              return (
+                <button
+                  key={day.toISOString()}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => pickDate(dayStart)}
+                  className={`ui-press h-8 rounded-md font-mono text-[12px] tabular-nums flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    disabled
+                      ? "opacity-30 cursor-not-allowed text-ink-faint"
+                      : isSelected
+                        ? "bg-accent text-on-accent font-medium"
+                        : isToday
+                          ? "border border-accent text-accent-ink hover:bg-accent-soft"
+                          : "text-ink hover:bg-surface-subtle"
+                  }`}
                 >
-                  {day}
-                </span>
-              ))}
-            </div>
+                  {format(day, "d")}
+                </button>
+              );
+            })}
+          </div>
 
-            <div className="grid grid-cols-7 gap-1">
-              {Array.from({ length: leadingEmptyDays }).map((_, idx) => (
-                <span key={`empty-${idx}`} aria-hidden="true" />
-              ))}
-
-              {days.map((day) => {
-                const dayStart = startOfDay(day);
-                const disabled =
-                  minDateObj !== null && dayStart < minDateObj;
-                const isSelected =
-                  validSelected !== null && isSameDay(dayStart, validSelected);
-                const isToday = isSameDay(dayStart, today);
-
-                return (
-                  <button
-                    key={day.toISOString()}
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => pickDate(dayStart)}
-                    className={`pressable h-8 rounded font-mono text-mono-sm tabular-nums flex items-center justify-center transition-colors ${
-                      disabled
-                        ? "opacity-30 cursor-not-allowed text-light-on-surface-variant dark:text-dark-on-surface-variant"
-                        : isSelected
-                          ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-semibold"
-                          : isToday
-                            ? "border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary hover:bg-light-primary/10 dark:hover:bg-dark-primary/15"
-                            : "text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
-                    }`}
-                  >
-                    {format(day, "d")}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center justify-between pt-2 mt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <button
-                type="button"
-                onClick={clearDate}
-                className="pressable font-label text-label-sm px-2 py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
-              >
-                Clear
-              </button>
-              <button
-                type="button"
-                disabled={minDateObj !== null && today < minDateObj}
-                onClick={() => pickDate(today)}
-                className="pressable font-label text-label-sm px-2 py-1 rounded text-light-primary dark:text-dark-primary hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 disabled:opacity-35 disabled:cursor-not-allowed"
-              >
-                Today ({format(today, "dd/MM/yyyy")})
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <div className="flex items-center justify-between pt-2 mt-2 border-t border-border">
+            <button
+              type="button"
+              onClick={clearDate}
+              className="ui-press font-sans text-[12px] px-2 py-1 rounded-md text-ink-muted hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              disabled={minDateObj !== null && today < minDateObj}
+              onClick={() => pickDate(today)}
+              className="ui-press font-sans text-[12px] font-medium px-2 py-1 rounded-md text-accent-ink hover:bg-accent-soft disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Today ({format(today, "dd/MM/yyyy")})
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,34 +1,69 @@
-import type { Metadata } from "next";
-import { Instrument_Sans, Mulish, Spline_Sans_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const mulish = Mulish({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-mulish",
+  weight: ["500", "600"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const splineSansMono = Spline_Sans_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-spline-sans-mono",
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
 
 export const metadata: Metadata = {
-  title: "Hackathon Tracker",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Hackathon Tracker",
+    template: "%s | Hackathon Tracker",
+  },
   description:
-    "Track hackathon deadlines, registration status, idea submissions, and schedule clashes.",
+    "Track hackathon registration deadlines, idea submissions, prize pools, teammates, and overlapping dates.",
+  applicationName: "Hackathon Tracker",
+  openGraph: {
+    title: "Hackathon Tracker",
+    description:
+      "Track hackathon registration deadlines, idea submissions, prize pools, teammates, and overlapping dates.",
+    type: "website",
+    siteName: "Hackathon Tracker",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hackathon Tracker",
+    description:
+      "Track hackathon registration deadlines, idea submissions, prize pools, teammates, and overlapping dates.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#141311" },
+  ],
 };
 
 const THEME_INIT_SCRIPT = `
@@ -50,12 +85,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${mulish.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+      <body className="min-h-screen bg-bg text-ink font-sans antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

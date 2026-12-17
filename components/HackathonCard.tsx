@@ -2,17 +2,16 @@
 
 import {
   AlertTriangle,
+  ArrowUpRight,
   Calendar,
   CalendarDays,
   CheckCircle2,
   Circle,
-  ExternalLink,
   Lightbulb,
   Pencil,
   Trash2,
   Trophy,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { CustomSelect } from "@/components/CustomSelect";
 import { MemberChips } from "@/components/MemberChips";
@@ -69,8 +68,8 @@ export function HackathonCard({
       : getCountdownMeta(hackathon.eventStart);
 
   const statusClass = hackathon.registered
-    ? "bg-light-cat-team-container text-light-on-cat-team-container dark:bg-dark-cat-team-container dark:text-dark-on-cat-team-container"
-    : "bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant";
+    ? "bg-[var(--status-done-bg)] text-[var(--status-done-ink)] border-[var(--status-done-border)]"
+    : "bg-surface-subtle text-ink-muted border-border hover:border-border-strong hover:text-ink";
 
   const memberCountLabel =
     hackathon.teamSizeLimit !== null
@@ -86,43 +85,39 @@ export function HackathonCard({
       : null;
 
   return (
-    <motion.article
-      layout="position"
-      initial={{ opacity: 0, y: 10, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+    <article
       id={hackathon.id}
-      className="hackathon-card-target card-interactive h-full rounded-card bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg"
+      className="hackathon-card-target h-full rounded-lg bg-surface border border-border hover:border-border-strong transition-colors duration-ui ease-ui p-5 flex flex-col justify-between gap-4"
     >
-      <div className="flex flex-col gap-gutter-md">
-        <header className="flex items-start justify-between gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs min-w-0">
+      <div className="flex flex-col gap-4">
+        <header className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-1.5 min-w-0">
             {hasSafeUrl ? (
               <a
                 href={hackathon.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change min-w-0"
+                className="group inline-flex items-center gap-1 text-ink hover:text-accent transition-colors duration-ui min-w-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <h3 className="font-headline text-title-lg truncate">
+                <h3 className="font-sans text-[16px] font-semibold tracking-[-0.015em] truncate">
                   {hackathon.name}
                 </h3>
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 shrink-0 text-ink-faint group-hover:text-accent transition-colors duration-ui"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
             ) : (
-              <h3 className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">
+              <h3 className="font-sans text-[16px] font-semibold tracking-[-0.015em] text-ink truncate">
                 {hackathon.name}
               </h3>
             )}
 
             {prizePool && (
-              <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-light-cat-solo-container/75 text-light-on-cat-solo-container border border-light-cat-solo/20 dark:bg-dark-cat-solo-container/60 dark:text-dark-on-cat-solo-container dark:border-dark-cat-solo/25">
-                <Trophy
-                  className="w-3.5 h-3.5 shrink-0 text-light-cat-solo dark:text-dark-cat-solo"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-mono-sm tabular-nums">
+              <div className="inline-flex items-center gap-1.5 self-start px-2 py-0.5 rounded-md bg-[var(--status-prize-bg)] text-[var(--status-prize-ink)] border border-[var(--status-prize-border)]">
+                <Trophy className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="font-mono text-[11px] font-medium tabular-nums">
                   {prizePool}
                 </span>
               </div>
@@ -133,123 +128,111 @@ export function HackathonCard({
             type="button"
             onClick={() => onToggleRegistered(hackathon.id)}
             aria-pressed={hackathon.registered}
-            className={`pressable shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full ${statusClass}`}
+            className={`ui-press shrink-0 inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[30px] px-2.5 py-1 rounded-md border font-sans text-[12px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${statusClass}`}
           >
             {hackathon.registered ? (
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             ) : (
-              <Circle className="w-3.5 h-3.5" aria-hidden="true" />
+              <Circle className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             )}
-            <span className="font-label text-label-sm">
-              {hackathon.registered ? "Registered" : "Not registered"}
-            </span>
+            <span>{hackathon.registered ? "Registered" : "Not registered"}</span>
           </button>
         </header>
 
-        <AnimatePresence initial={false}>
-          {warnings.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-              className="flex flex-col gap-gutter-xs"
-            >
-              {warnings.map((warning) => (
-                <div
-                  key={warning.id}
-                  className={`flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded ${
-                    warning.severity === "critical"
-                      ? "bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container"
-                      : "bg-light-warn-orange-container text-light-on-warn-orange-container dark:bg-dark-warn-orange-container dark:text-dark-on-warn-orange-container"
-                  }`}
-                >
-                  <AlertTriangle
-                    className="w-4 h-4 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <p className="font-body text-body-sm text-balance">
-                    {warning.text}
-                  </p>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {warnings.length > 0 && (
+          <div className="flex flex-col gap-1.5">
+            {warnings.map((warning) => (
+              <div
+                key={warning.id}
+                className={`flex items-center gap-2 px-3 py-2 rounded-md border border-border bg-bg/70 border-l-[3px] ${
+                  warning.severity === "critical"
+                    ? "border-l-[var(--status-critical-bar)] text-[var(--status-critical-ink)]"
+                    : "border-l-[var(--status-soon-bar)] text-[var(--status-soon-ink)]"
+                }`}
+              >
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <p className="font-sans text-[12px] leading-snug text-ink">
+                  {warning.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
 
-        <div className="flex flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-          <div className="flex items-center justify-between gap-gutter-sm">
+        <div className="rounded-md border border-border divide-y divide-border bg-bg/50 overflow-hidden">
+          <div className="flex items-center justify-between gap-2 px-3 py-2">
             <div
-              className={`flex items-center gap-gutter-sm min-w-0 transition-opacity duration-150 ${
-                hackathon.registered ? "line-through opacity-75" : ""
+              className={`flex items-center gap-2 min-w-0 transition-opacity duration-ui ${
+                hackathon.registered ? "line-through opacity-60" : ""
               }`}
             >
               <Calendar
-                className="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                className="w-3.5 h-3.5 shrink-0 text-ink-faint"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Registration:
+              <span className="font-sans text-[12px] text-ink-muted">
+                Registration
               </span>
-              <span className="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">
+              <span className="font-mono text-[12px] tabular-nums text-ink">
                 {formatShortDate(hackathon.registrationDeadline)}
               </span>
             </div>
             {hackathon.registered ? (
-              <span className="shrink-0 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-cat-team-container text-light-on-cat-team-container dark:bg-dark-cat-team-container dark:text-dark-on-cat-team-container">
+              <span className="shrink-0 font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--status-done-bg)] text-[var(--status-done-ink)] border border-[var(--status-done-border)]">
                 Done
               </span>
             ) : regMeta ? (
               <span
-                className={`shrink-0 font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums ${regMeta.badgeClass}`}
+                className={`shrink-0 font-mono text-[11px] font-medium px-2 py-0.5 rounded-md tabular-nums ${regMeta.badgeClass}`}
               >
                 {regMeta.label}
               </span>
             ) : null}
           </div>
 
-          <div className="flex items-center justify-between gap-gutter-sm">
-            <div className="flex items-center gap-gutter-sm min-w-0">
+          <div className="flex items-center justify-between gap-2 px-3 py-2">
+            <div className="flex items-center gap-2 min-w-0">
               <Lightbulb
-                className="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                className="w-3.5 h-3.5 shrink-0 text-ink-faint"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Idea by:
+              <span className="font-sans text-[12px] text-ink-muted">
+                Idea by
               </span>
-              <span className="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">
+              <span className="font-mono text-[12px] tabular-nums text-ink">
                 {formatShortDate(hackathon.teamDeadline)}
               </span>
             </div>
             {teamMeta && (
               <span
-                className={`shrink-0 font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums ${teamMeta.badgeClass}`}
+                className={`shrink-0 font-mono text-[11px] font-medium px-2 py-0.5 rounded-md tabular-nums ${teamMeta.badgeClass}`}
               >
                 {teamMeta.label}
               </span>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-gutter-sm gap-y-1">
-            <div className="flex items-center gap-gutter-sm min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2">
+            <div className="flex items-center gap-2 min-w-0">
               <CalendarDays
-                className="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                className="w-3.5 h-3.5 shrink-0 text-ink-faint"
+                strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Event:
-              </span>
-              <span className="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">
+              <span className="font-sans text-[12px] text-ink-muted">Event</span>
+              <span className="font-mono text-[12px] tabular-nums text-ink">
                 {formatEventRange(hackathon.eventStart, hackathon.eventEnd)}
               </span>
             </div>
             {isOngoing ? (
-              <span className="shrink-0 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-cat-team-container text-light-on-cat-team-container dark:bg-dark-cat-team-container dark:text-dark-on-cat-team-container">
+              <span className="shrink-0 font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--status-done-bg)] text-[var(--status-done-ink)] border border-[var(--status-done-border)]">
                 Happening now
               </span>
             ) : eventMeta ? (
               <span
-                className={`shrink-0 font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums ${eventMeta.badgeClass}`}
+                className={`shrink-0 font-mono text-[11px] font-medium px-2 py-0.5 rounded-md tabular-nums ${eventMeta.badgeClass}`}
               >
                 {eventMeta.label}
               </span>
@@ -257,23 +240,23 @@ export function HackathonCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-gutter-sm">
-          <div className="flex items-center justify-between gap-gutter-sm">
-            <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-sans text-[12px] font-medium text-ink-muted">
               Team members
             </span>
-            <span className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span className="font-mono text-[11px] tabular-nums text-ink-muted">
               {memberCountLabel}
             </span>
           </div>
 
           {progressRatio !== null && (
-            <div className="h-1.5 w-full rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+            <div className="h-1 w-full rounded-sm bg-surface-subtle overflow-hidden">
               <div
-                className={`h-full rounded-full transition-[width,background-color] duration-300 ease-out ${
+                className={`h-full rounded-sm transition-[width,background-color] duration-200 ease-ui ${
                   progressRatio >= 100
-                    ? "bg-light-cat-team dark:bg-dark-cat-team"
-                    : "bg-light-primary dark:bg-dark-primary"
+                    ? "bg-[var(--status-done-ink)]"
+                    : "bg-accent"
                 }`}
                 style={{ width: `${progressRatio}%` }}
               />
@@ -290,13 +273,13 @@ export function HackathonCard({
         </div>
 
         {hackathon.notes.trim() && (
-          <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty whitespace-pre-line">
+          <p className="font-sans text-[13px] leading-[1.55] text-ink-muted whitespace-pre-line">
             {hackathon.notes}
           </p>
         )}
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <footer className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
         <CustomSelect
           value={hackathon.category}
           options={CATEGORIES.map((cat) => ({
@@ -313,65 +296,49 @@ export function HackathonCard({
           menuDirection="up"
         />
 
-        <AnimatePresence mode="wait" initial={false}>
-          {confirmingDelete ? (
-            <motion.div
-              key="confirm"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
-              className="flex items-center gap-gutter-xs"
+        {confirmingDelete ? (
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                onDelete(hackathon.id);
+                setConfirmingDelete(false);
+              }}
+              className="ui-press min-h-[40px] sm:min-h-[30px] px-2.5 py-1 rounded-md bg-[var(--status-critical-bar)] text-white font-sans text-[12px] font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  onDelete(hackathon.id);
-                  setConfirmingDelete(false);
-                }}
-                className="pressable px-gutter-sm py-gutter-xs rounded bg-light-error text-light-on-error dark:bg-dark-error dark:text-dark-on-error font-label text-label-sm hover:opacity-90"
-              >
-                Confirm delete
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmingDelete(false)}
-                className="pressable px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
-              >
-                Cancel
-              </button>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="actions"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
-              className="flex items-center gap-gutter-xs"
+              Confirm delete
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmingDelete(false)}
+              className="ui-press min-h-[40px] sm:min-h-[30px] px-2.5 py-1 rounded-md border border-border text-ink-muted font-sans text-[12px] font-medium hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <button
-                type="button"
-                onClick={() => onEdit(hackathon)}
-                aria-label={`Edit ${hackathon.name}`}
-                className="pressable inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"
-              >
-                <Pencil className="w-4 h-4" aria-hidden="true" />
-                <span className="font-label text-label-sm">Edit</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmingDelete(true)}
-                aria-label={`Delete ${hackathon.name}`}
-                className="pressable inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/40"
-              >
-                <Trash2 className="w-4 h-4" aria-hidden="true" />
-                <span className="font-label text-label-sm">Delete</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => onEdit(hackathon)}
+              aria-label={`Edit ${hackathon.name}`}
+              className="ui-press inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[30px] px-2.5 py-1 rounded-md text-ink-muted hover:text-ink hover:bg-surface-subtle font-sans text-[12px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Pencil className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Edit</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmingDelete(true)}
+              aria-label={`Delete ${hackathon.name}`}
+              className="ui-press inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[30px] px-2.5 py-1 rounded-md text-ink-muted hover:text-[var(--status-critical-ink)] hover:bg-[var(--status-critical-bg)] font-sans text-[12px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Delete</span>
+            </button>
+          </div>
+        )}
       </footer>
-    </motion.article>
+    </article>
   );
 }

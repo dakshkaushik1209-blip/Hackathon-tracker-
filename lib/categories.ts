@@ -10,12 +10,12 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     key: "team",
     label: "Full team",
-    dotClass: "bg-light-cat-team dark:bg-dark-cat-team",
+    dotClass: "bg-[var(--cat-team)]",
   },
   {
     key: "thinking",
     label: "Thinking",
-    dotClass: "bg-light-cat-thinking dark:bg-dark-cat-thinking",
+    dotClass: "bg-[var(--cat-thinking)]",
   },
 ];
 

@@ -1,78 +1,33 @@
 # Hackathon Tracker
 
-A clean, responsive Next.js dashboard for tracking hackathons, registration cutoffs, prize pools, idea submission deadlines, teammates, and overlapping event dates.
-
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Motion](https://img.shields.io/badge/Motion-Spring_UI-0055FF?style=flat-square)
+A personal Next.js dashboard for keeping track of hackathon registration deadlines, idea submissions, prize pools, teammates, and overlapping event dates.
 
 ---
 
-## Highlights
+## Features
 
-- **Summary Stats & Urgent Deadlines** — Live stat cards (**Total**, **Registered**, **Need to register**, **Need teammates**), a top next-deadline banner, and an **Urgent** strip showing up to 4 nearest upcoming deadlines while skipping completed registrations.
-- **Smart Warnings & Clash Detection** — Surfaces warnings when an unregistered hackathon closes within 7 days, when a team still needs members before its idea submission deadline, or when two hackathons have overlapping event dates (`Clashes with <name>`).
-- **Auto-Registration by Category** — Groups hackathons into **Full team** and **Thinking**. Choosing **Full team** automatically marks the hackathon as **Registered** (`Thinking` defaults to **Not registered**, with manual toggle override).
-- **Prize Pool & Team Progress** — Dedicated **Prize pool** field and badge alongside a member progress bar (`X of Y members`), initials pills, and inline `+ Add member` input.
-- **`dd/MM/yyyy` Dates & URL Auto-Fill** — Add/Edit modal auto-fills the hackathon name from the URL hostname when empty, and uses custom `dd/MM/yyyy` inputs (supporting direct keyboard typing like `20122026` -> `20/12/2026` plus a themed calendar picker).
-- **Animated Filtering, Search & Theme** — Spring-animated filter pill bar with live counts, instant search across names, notes, prize pools, URLs, and members, sorting (**Nearest deadline**, **Recently added**, **Event date**), and system-aware light/dark modes.
-- **Zero-Setup Persistence** — Starts clean with zero placeholder or sample data and persists directly in `localStorage` via [lib/storage.ts](lib/storage.ts).
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| Framework | [Next.js 16](https://nextjs.org/) (App Router) + React 19 + TypeScript |
-| Styling | [Tailwind CSS](https://tailwindcss.com/) + `@tailwindcss/forms` |
-| Animations | [Motion](https://motion.dev/) (`motion/react` with `MotionConfig reducedMotion="user"`) |
-| Dates & Icons | [`date-fns`](https://date-fns.org/) & [`lucide-react`](https://lucide.dev/) |
-| Storage | `localStorage` adapter in [`lib/storage.ts`](lib/storage.ts) (`getAll`, `add`, `update`, `remove`) |
+- **Summary Ledger & Upcoming Deadlines** — Single hairline-divided stat bar (**Total**, **Registered**, **Need to register**, **Need teammates**), a top next-deadline strip, and an **Upcoming deadlines** agenda showing the next 4 due items.
+- **Smart Warnings & Clash Checks** — Flags hackathons closing within 7 days when unregistered, tracks remaining teammates before the idea submission deadline, and detects overlapping event dates.
+- **Status Grouping & Auto-Registration** — Organizes entries into **Full team** and **Thinking**. Choosing **Full team** marks the hackathon as **Registered** (`Thinking` defaults to **Not registered**, with manual toggle override).
+- **Prize Pool & Team Progress** — Dedicated **Prize pool** field and badge, teammate progress bar (`X of Y members`), member chips, and inline `+ Add member`.
+- **`dd/MM/yyyy` Dates & URL Auto-Fill** — Add/Edit modal fills the name from the pasted URL domain when left blank, and uses `dd/MM/yyyy` date inputs with keyboard auto-formatting (`20122026` -> `20/12/2026`) and a calendar picker.
+- **Filtering, Search, Sort & Undo Toasts** — Category filters with live counts, search across names, notes, prize pools, URLs, and members, sorting (**Nearest deadline**, **Recently added**, **Event date**), bottom-right action toasts with **Undo** on delete, and light/dark mode matching system preference.
+- **Zero-Setup Storage** — Persists locally in `localStorage` via [lib/storage.ts](lib/storage.ts) (`getAll`, `add`, `update`, `remove`).
 
 ---
 
-## Project Structure
+## Design System
 
-```text
-├── app/
-│   ├── globals.css              # Tailwind layers, tactile press & hover utilities
-│   ├── layout.tsx               # Fonts (Mulish, Instrument Sans, Spline Sans Mono) & theme init
-│   └── page.tsx                 # Dashboard entry route
-├── components/
-│   ├── CategorySection.tsx      # Category heading, empty card prompt & animated card grid
-│   ├── CustomSelect.tsx         # Accessible, theme-aware animated dropdown select
-│   ├── DashboardView.tsx        # State orchestration, filtering, search & sorting
-│   ├── DateInput.tsx            # dd/MM/yyyy input with auto-formatting & calendar picker
-│   ├── EmptyState.tsx           # Zero-state onboarding with Add Hackathon action
-│   ├── FilterBar.tsx            # Animated filter pill bar, search box & sort select
-│   ├── HackathonCard.tsx        # Card UI with deadlines, warnings, prize pool, members & actions
-│   ├── HackathonModal.tsx       # Add/Edit modal dialog
-│   ├── Header.tsx               # Sticky header, theme toggle & Add Hackathon CTA / mobile FAB
-│   ├── MemberChips.tsx          # Team member pills & inline add form
-│   ├── StatsRow.tsx             # 4 summary stat cards
-│   ├── ThemeProvider.tsx        # System/manual theme store & MotionConfig wrapper
-│   ├── TopDeadlineBanner.tsx    # Top alert strip for the next deadline
-│   └── UrgentStrip.tsx          # Nearest 4 upcoming deadlines strip
-├── lib/
-│   ├── categories.ts            # Category metadata & committed-status helper
-│   ├── deadlines.ts             # Countdown, urgency, smart warnings & clash logic
-│   ├── storage.ts               # Swappable localStorage persistence adapter
-│   └── url.ts                   # URL normalization, validation & hostname extraction
-└── types/
-    └── hackathon.ts             # TypeScript interfaces & types
-```
+- **Palette:** Warm paper `#FAF8F5` / `#FFFFFF` and charcoal `#141311` / `#1B1917`, hairline borders (`#E6E1DA` / `#2E2A25`), and Deep Ocean Teal accent (`#1C5675` light / `#63A6C7` dark).
+- **Typography:** `Fraunces` for section headings and stat numerals, `Inter` for body and controls, and `JetBrains Mono` (`tabular-nums`) for dates and counts.
+- **PWA & Metadata:** Includes SVG/ICO/PNG favicons (`app/icon.svg` with dark-mode support, `app/favicon.ico`, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png`), `app/manifest.ts`, and a generated Open Graph card (`app/opengraph-image.tsx`).
 
 ---
 
 ## Getting Started Locally
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start the development server
 npm run dev
 ```
 
@@ -93,19 +48,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Deploying to Vercel
 
 1. Import this repository at [vercel.com/new](https://vercel.com/new).
-2. Keep the default **Next.js** framework preset (no environment variables needed) and click **Deploy**.
-
-Or deploy via CLI:
-
-```bash
-npx vercel --prod
-```
-
----
-
-## Planned Phase 2 Roadmap
-
-- Calendar / Timeline view toggle with deadline type dots and daily detail panel
-- Supabase Postgres + Google OAuth with Row-Level Security (RLS)
-- CSV and `.ics` calendar export
-- PWA support with browser deadline reminders
+2. Keep the default **Next.js** framework preset (no environment variables needed) and deploy.

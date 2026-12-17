@@ -3,8 +3,89 @@
 @tailwind utilities;
 
 :root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-subtle: #f3efe8;
+  --surface-hover: #ebe5db;
+  --ink: #1f1d1a;
+  --ink-muted: #5f5a52;
+  --ink-faint: #777166;
+  --border: #e6e1da;
+  --border-strong: #d4cec4;
+
+  --accent: #1c5675;
+  --accent-hover: #16445d;
+  --accent-soft: #e6f0f5;
+  --accent-ink: #154158;
+  --on-accent: #faf8f5;
+
+  --banner-bg: #181715;
+  --banner-ink: #eae6df;
+
+  --status-critical-ink: #992b20;
+  --status-critical-bg: #fbf0ee;
+  --status-critical-border: #eac9c4;
+  --status-critical-bar: #b43b2e;
+
+  --status-soon-ink: #944f16;
+  --status-soon-bg: #fbf4ec;
+  --status-soon-border: #ebd5bf;
+  --status-soon-bar: #b46522;
+
+  --status-done-ink: #1b5e42;
+  --status-done-bg: #eaf4ef;
+  --status-done-border: #c4dfd2;
+
+  --status-prize-ink: #744e12;
+  --status-prize-bg: #f8f2e4;
+  --status-prize-border: #e6d8b8;
+
+  --cat-team: #1c5675;
+  --cat-thinking: #8c6239;
+
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --bg: #141311;
+  --surface: #1b1917;
+  --surface-subtle: #24211e;
+  --surface-hover: #2d2925;
+  --ink: #f2efe9;
+  --ink-muted: #b2aba0;
+  --ink-faint: #8f887e;
+  --border: #2e2a25;
+  --border-strong: #3f3a33;
+
+  --accent: #63a6c7;
+  --accent-hover: #7bb7d5;
+  --accent-soft: #1b2e38;
+  --accent-ink: #95c8e1;
+  --on-accent: #101a20;
+
+  --banner-bg: #0d0c0b;
+  --banner-ink: #e6e1d9;
+
+  --status-critical-ink: #e68d82;
+  --status-critical-bg: #291b19;
+  --status-critical-border: #4a2c28;
+  --status-critical-bar: #d66b5e;
+
+  --status-soon-ink: #e0a86e;
+  --status-soon-bg: #282016;
+  --status-soon-border: #483622;
+  --status-soon-bar: #ce8e4a;
+
+  --status-done-ink: #7ac8a2;
+  --status-done-bg: #17271f;
+  --status-done-border: #274436;
+
+  --status-prize-ink: #dfc17d;
+  --status-prize-bg: #262116;
+  --status-prize-border: #453a23;
+
+  --cat-team: #63a6c7;
+  --cat-thinking: #c89f6e;
 }
 
 @layer base {
@@ -18,65 +99,94 @@
   }
 
   body {
+    background-color: var(--bg);
+    color: var(--ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
-    background-color: rgba(53, 37, 205, 0.18);
+    background-color: rgba(28, 86, 117, 0.16);
     color: inherit;
   }
 
   html.dark ::selection {
-    background-color: rgba(195, 192, 255, 0.25);
+    background-color: rgba(99, 166, 199, 0.24);
   }
 }
 
 .hackathon-card-target {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 84px;
 }
 
-/* Tactile press feedback (Emil Kowalski design-eng standard) */
-.pressable {
+/* Purposeful, subtle UI transitions (150-200ms ease-out, zero bounce) */
+.ui-press {
   transition:
-    transform 160ms var(--ease-out),
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease,
-    opacity 140ms ease,
-    box-shadow 180ms var(--ease-out);
+    transform 150ms var(--ease-ui),
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    opacity 150ms ease-out;
 }
 
-.pressable:active {
-  transform: scale(0.97);
+.ui-press:active {
+  transform: scale(0.98);
 }
 
-/* Hover surface lift gated to fine pointers so touch devices never get stuck hover states */
-@media (hover: hover) and (pointer: fine) {
-  .card-interactive {
-    transition:
-      transform 200ms var(--ease-out),
-      border-color 160ms ease,
-      box-shadow 200ms var(--ease-out);
+@keyframes surfaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
   }
-
-  .card-interactive:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px -12px rgba(11, 28, 48, 0.14);
-  }
-
-  html.dark .card-interactive:hover {
-    box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Respect reduced motion across CSS transitions & subtle indicators */
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-surface-in {
+  animation: surfaceIn 170ms var(--ease-ui) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropIn 160ms ease-out both;
+}
+
+.animate-toast-in {
+  animation: toastIn 180ms var(--ease-ui) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .pressable:active,
-  .card-interactive:hover {
+  .ui-press:active {
     transform: none;
+  }
+
+  .animate-surface-in,
+  .animate-backdrop-in,
+  .animate-toast-in {
+    animation: none;
   }
 }
